@@ -3,10 +3,10 @@
 ##   figures/paper/simulation_est_boxplots_final_truncT.pdf      Figure 5: max-stable data, spectral likelihood with three thresholds
 ##   figures/paper/simulation_pareto_violin_truncT_5.pdf         Supplement: r_0- (pages 1, 2) and r_3-Pareto data (pages 3, 4), score
 ##                                                               matching (red) and spectral likelihood (blue)
-## The estimates come from code/legacy/simulation_studies.R and code/legacy/simulation_study_pareto_truncT.R.
-##   Rscript code/simulation/plot_truncated_t.R
+## The estimates (simulation_studies.R, simulation_study_pareto_truncT.R) are stored in results/truncated_t_maxstable.rds and results/truncated_t_pareto.csv.
+##   Rscript code/truncated_t/plot_truncated_t.R
 suppressMessages({ library(ggplot2); library(tidyr) })
-source("code/legacy/exponent_functions.R")                          # V_truncT
+source("code/truncated_t/exponent_functions.R")                          # V_truncT
 fig.dir = "figures/paper"; dir.create(fig.dir, showWarnings = FALSE, recursive = TRUE)
 set.seed(1)
 

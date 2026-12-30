@@ -33,11 +33,10 @@ Source: Operational Sea Surface Temperature and Sea Ice Analysis (OSTIA; Donlon 
 
 - `sim_inputs.rds`: grid and loading basis of the simulation study.
 - `maps_florida.RData`, `maps_RedSea.RData`: background maps.
-- `legacy/`: Florida fits of an earlier version, which provide the score-matching estimates.
 
 ## Pre-processing
 
-The scripts are `code/legacy/florida_agg_prep.R`, `code/application/prep_data.R`, `code/application/prep_redsea_sst.R` and
+The scripts are `code/application/prep_data.R`, `code/application/prep_redsea_sst.R` and
 `code/application/prep_redsea_sub.R`. Their inputs, the complete hourly rainfall and daily temperature series (`data/raw/`), are not in the
 repository because of their size. They are needed only to repeat the pre-processing, the empirical extremal coefficients for Florida, the
 score-matching fits and the max-stability test.

@@ -1,4 +1,4 @@
-## Three-step Nelder-Mead search (as fit.model in code/legacy/exponent_functions.R) for any objective:
+## Three-step Nelder-Mead search for any objective:
 ##   step 1: all parameters from init;
 ##   step 2: the loading parameters `is` from ndir random directions, the semivariogram parameters fixed at step 1;
 ##   step 3: the semivariogram parameters `iv`, the loading fixed at the best step-2 value;

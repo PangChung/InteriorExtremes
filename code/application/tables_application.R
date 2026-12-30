@@ -16,8 +16,8 @@ lines = character(0); say = function(...){ s = sprintf(...); cat(s, "\n"); lines
 ## ---------------- Florida ----------------
 d = readRDS("data/florida.rds"); B = d$bases.nl[["14"]]
 F = lapply(c("1", "10", "Inf"), function(p) readRDS(sprintf("results/florida/florida_p%s_k14.rds", p))); names(F) = c("1", "10", "Inf")
-br.sm = list("1" = list(est = c("7.67", "1.660", "0.79", "0.958"), se = c("0.13", "0.006", "0.32", "0.021")),
-             "Inf" = list(est = c("7.34", "1.627", "0.79", "0.955"), se = c("0.08", "0.005", "0.19", "0.012")))
+sm = readRDS("results/florida/score_matching.rds")                                            # BR fitted by score matching (no convergence for p = 10)
+br.sm = lapply(sm[c("1", "Inf")], function(z) list(est = sapply(1:4, function(i) num(z$par[i], c(2, 3, 2, 3)[i])), se = sapply(1:4, function(i) num(z$se[i], c(2, 3, 2, 3)[i]))))
 dig = c(2, 3, 2, 3); T2 = character(0)
 row = function(model, pl, n, est, sdxi, g) paste((c(model, pl, n, est, sdxi, g)), collapse = " & ")
 serow = function(se) paste(c("", "", "", (paste0("(", se, ")")), "", ""), collapse = " & ")

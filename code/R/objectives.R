@@ -16,7 +16,7 @@ obj.pairwise <- function(Z, pairs, par2model, lb, ub){
 }
 
 ## gradient score matching (de Fondeville & Davison 2018) for r_p-Pareto events X (scaled so that r_p(x) >= 1, all sites
-## observed), with the weights w_i(x) = x_i {1 - exp(1 - r_p(x))} of code/legacy/pareto_inference.R. The objective is
+## observed), with the weights w_i(x) = x_i {1 - exp(1 - r_p(x))}. The objective is
 ##   mean over events of sum_i [ 2 w_i dw_i/dx_i d_i + w_i^2 (d2_i + d_i^2/2) ],  d_i = dlog lambda/dx_i, d2_i = d2log lambda/dx_i^2,
 ## with the derivatives of the conditioning-site log intensity of ll.all (site 1) computed analytically.
 sm.score <- function(X, Gam, xi, p){

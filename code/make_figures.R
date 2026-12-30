@@ -1,7 +1,7 @@
 ## Redraw all figures of the paper and the supplement and rewrite the tables, from the data and estimates in the repository.
 ##   Rscript code/make_figures.R        (about one minute)
 steps = c("simulation/plot_illustrations.R",      # Figures 1(a), 2
-          "simulation/plot_truncated_t.R",        # Figures 1(b), 5, supplement
+          "truncated_t/plot_truncated_t.R",       # Figures 1(b), 5, supplement
           "simulation/plot_simulation.R",         # Figures 3, 4, 6, 7, supplement
           "simulation/plot_br.R",                 # supplement
           "simulation/tables_simulation.R",

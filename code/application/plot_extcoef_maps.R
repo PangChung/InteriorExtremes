@@ -44,10 +44,12 @@ plot.fl = function(j, emp, z.solid, z.dashed, z.dotted = NULL){
 for(p in c("1", "10", "Inf")){ M = readRDS(file.path(in.dir, sprintf("florida_p%s_k14.rds", p))); sc = M$score
     for(r in 1:2){ j = ref.fl[r]; save.map(sprintf("final/florida_extcoef_p_%s_sel%d.png", p, r), plot.fl(j, M$emp[, j], M$BR[, j], M$sBR[, j]), 6.4, 6) }
     say("Florida p = %s: sBR closer to the empirical coefficients than BR for %d of %d reference blocks", p, sum(sc$gain.all > 0), nrow(sc)) }
-## BR fits by the spectral likelihood and by score matching (code/legacy/application_florida_5km_missing.R)
-e = new.env(); load("data/legacy/application_florida_5km_missing_diag.RData", e)
-for(p in c("1", "Inf")){ M = e$extcoef[[sprintf("p=%s,q=0.95", p)]]
-    for(r in 1:2) save.map(sprintf("florida/florida5km_extcoef_sm_p_%s_q_0_95_ref%d.png", p, r), plot.fl(e$idx.ref[r], e$emp.extcoef[, r], M$BR[, r], M$BR.sm[, r]), 6.4, 6) }
+## BR fits by the spectral likelihood and by score matching (results/florida/score_matching.rds)
+d = readRDS("data/florida.rds"); emp = readRDS("results/extcoef_empirical/florida.rds"); sm = readRDS("results/florida/score_matching.rds"); source("code/R/model.R")
+theta.br = function(q, j) 2*pnorm(sqrt(vario.aniso(d$loc.km, q[1], q[2], q[3], q[4])[, j]/2))
+for(p in c("1", "Inf")){ q = readRDS(sprintf("results/florida/florida_p%s_k14.rds", p))$br$par
+    for(r in 1:2){ j = d$ref.sites[r]
+        save.map(sprintf("florida/florida5km_extcoef_sm_p_%s_q_0_95_ref%d.png", p, r), plot.fl(j, emp[, j], theta.br(q, j), theta.br(sm[[p]]$par, j)), 6.4, 6) } }
 
 ### Red Sea ###
 rs = readRDS("data/redsea_sub_gev.rds")

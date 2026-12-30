@@ -17,12 +17,11 @@ idx = c(1, 17, 100, 140, 225); X = matrix(1/runif(5*length(idx)), 5); sub = func
 l1 = ll.all(G[idx, idx], M$xi[idx], X); perm = c(3, 1, 2, 4, 5); l3 = ll.all(G[idx[perm], idx[perm]], M$xi[idx[perm]], X[, perm])
 chk("intensity: conditioning on site 1 vs site 3 (5 sites)", max(abs(l1 - l3)), 1e-10)
 ## 3. agreement with the closed-form intensity for a skew-normal scale matrix Sigma + xi xi', for two covariances with semivariogram gamma
-if(file.exists("code/legacy/exponent_functions.R")){
-    ef = new.env(); sys.source("code/legacy/exponent_functions.R", envir = ef)
+{   ef = new.env(); sys.source("code/truncated_t/exponent_functions.R", envir = ef)
     for(a in list(c(0, 0), c(-5, 3))){ ga = (sqrt((coord[idx,1] - a[1])^2 + (coord[idx,2] - a[2])^2)/tru[1])^tru[2]
         Sa = outer(ga, ga, "+") - M$Gam[idx, idx] + outer(M$xi[idx], M$xi[idx])
         ref = ef$intensity_logskew(X, par = list(Sa, M$xi[idx]), alpha.para = FALSE)
-        chk(sprintf("intensity vs code/legacy/exponent_functions.R, covariance with origin (%g,%g)", a[1], a[2]), max(abs(ref - l1)), 1e-8) }
+        chk(sprintf("intensity vs closed form, covariance with origin (%g,%g)", a[1], a[2]), max(abs(ref - l1)), 1e-8) }
 }
 ## 4. bivariate: total mass 2, first moment 1, theta = int max(w,1-w) lambda, -dV/dx1 = F1/x1^2, d2V/dx1dx2 = -lambda
 for(pr in list(c(1, 2), c(5, 200), c(30, 31))){ g0 = M$Gam[pr[1], pr[2]]; x1 = M$xi[pr[1]]; x2 = M$xi[pr[2]]; Gp = scale.vario(matrix(c(0, g0, g0, 0), 2), c(x1, x2))

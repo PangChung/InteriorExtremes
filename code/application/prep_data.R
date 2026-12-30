@@ -45,9 +45,7 @@ emp.theta = function(i, j, uu = 100) 2 - 2*sum(Z[,i] > uu & Z[,j] > uu)/(sum(Z[,
 set.seed(1); pairs = t(replicate(2000, sample(D, 2)))
 emp.ref = sapply(ref.sites, function(j) sapply(1:D, function(i) if(i == j) 1 else emp.theta(i, j)))
 emp.pairs = apply(pairs, 1, function(q) emp.theta(q[1], q[2]))
-ev = new.env(); load("data/legacy/application_florida_5km_missing_spectral.RData", ev)
-br.v2 = lapply(sprintf("p=%s,q=0.95", p.vals), function(k) list(par = ev$res.spectral[[k]]$br$par[1:4], value = ev$res.spectral[[k]]$br$value))
-names(br.v2) = paste0("p", p.vals)
+br.v2 = readRDS("data/florida.rds")$br.v2                                    # starting values of the BR fits, kept from the existing file
 bases = lapply(k.vals, function(k){ B = tprs.basis(loc.km, k); check.basis(B); B }); names(bases) = k.vals
 bases.nl = lapply(k.vals.nl, function(k){ B = nl.basis(loc.km, k); check.basis(B); B }); names(bases.nl) = k.vals.nl
 saveRDS(list(X = Z[idx[[1]],], hours = idx[[1]], bases = bases, bases.nl = bases.nl, sel = lapply(idx, function(i) match(i, idx[[1]])), p.vals = p.vals, u = u, loc.km = loc.km,
@@ -65,7 +63,7 @@ basis.sites = unlist(lapply(quantile(L[,1], seq(0.1, 0.9, length.out = 5)), func
 dc = e$distmat[basis.sites, basis.sites]; diag(dc) = Inf; sigma.B = median(apply(dc, 1, min))
 ev = sort(which(rowMeans(M) > 10))
 ref.sites = basis.sites[c(2, 4)]
-suppressMessages(library(Matrix)); ee = new.env(); load("data/legacy/extcoef_application_RedSea_MaxStable.RData", ee)
+suppressMessages(library(Matrix)); ee = new.env(); load("data/raw/extcoef_application_RedSea_MaxStable.RData", ee)
 EC = as.matrix(ee$empirical.extcoef.mat); EC[lower.tri(EC)] = t(EC)[lower.tri(EC)]
 set.seed(1); pairs = t(replicate(2000, sample(D, 2)))
 bases = lapply(k.vals, function(k){ B = tprs.basis(L, k); check.basis(B); B }); names(bases) = k.vals

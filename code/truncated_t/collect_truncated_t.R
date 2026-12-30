@@ -1,7 +1,7 @@
 ## Collect the estimates of the truncated extremal-t simulations (raw output in data/legacy, not in the repository):
 ##   results/truncated_t_maxstable.rds   max-stable data, three thresholds
 ##   results/truncated_t_pareto.csv      r_p-Pareto data (p = 1, 3), score matching and spectral likelihood
-##   Rscript code/simulation/collect_truncated_t.R
+##   Rscript code/truncated_t/collect_truncated_t.R
 e = new.env(); load("data/legacy/simulation_study_truncT_results_final_2000.RData", e)
 saveRDS(list(est.mat.list = e$est.mat.list, par.truncT = e$par.truncT), "results/truncated_t_maxstable.rds")
 rows = list()
