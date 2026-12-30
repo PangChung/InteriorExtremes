@@ -37,6 +37,10 @@ Source: Operational Sea Surface Temperature and Sea Ice Analysis (OSTIA; Donlon 
 ## Pre-processing
 
 The scripts are `code/application/prep_florida.R`, `code/application/prep_redsea_sst.R` and
-`code/application/prep_redsea.R`. Their inputs, the complete hourly rainfall and daily temperature series (`data/raw/`), are not in the
-repository because of their size. They are needed only to repeat the pre-processing, the empirical extremal coefficients for Florida, the
+`code/application/prep_redsea.R`. They and the raw data are needed only to repeat the pre-processing, the empirical extremal coefficients for Florida, the
 score-matching fits and the max-stability test.
+
+## Raw data
+
+The raw data, that is, the complete rainfall and daily temperature series read by these scripts (`data/raw/`), are too large for this
+repository. They can be downloaded from the original sources given above, and are also available from the authors upon request.
