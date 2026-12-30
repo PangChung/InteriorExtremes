@@ -6,10 +6,9 @@
 ##   bash code/jobs/submit.sh simulation_block  E1, E2: block spectral fits                               -> results/sim_nl_block
 ##   bash code/jobs/submit.sh simulation_br     Brown-Resnick study of Supplement E.3                     -> results/sim_br
 ##   bash code/jobs/submit.sh florida           Florida, p = 1, 10, Inf                                   -> results/florida
-##   bash code/jobs/submit.sh redsea_checks     Red Sea: block size, stability and timing fits            -> results/redsea_checks
 ##   bash code/jobs/submit.sh redsea            Red Sea: spectral, block spectral and pairwise fits       -> results/redsea
 ##   bash code/jobs/submit.sh status            finished replicates and queued jobs
-## Run redsea_checks before redsea, which reads the block size chosen there. Application jobs stop before their walltime (exit
+## Application jobs stop before their walltime (exit
 ## status 3) and resubmit themselves, at most 5 times. Finished work is skipped. The defaults of the settings are given below.
 set -euo pipefail
 sub=${1:-help}
@@ -19,7 +18,7 @@ QUEUE=${QUEUE:-normal}; R_MODULE=${R_MODULE:-R/4.3.1}; R_LIBS_USER=${R_LIBS_USER
 NODES=${NODES:-4}; SIM_WALL=${SIM_WALL:-12:00:00}; EXPS=${EXPS:-"E1 E2 E3"}
 NODES_E1=${NODES_E1:-7}; NODES_E2=${NODES_E2:-2}; NODES_E3=${NODES_E3:-3}; WALL_E1=${WALL_E1:-05:00:00}; WALL_E2=${WALL_E2:-04:00:00}; WALL_E3=${WALL_E3:-04:00:00}
 TASK_TIMEOUT=${TASK_TIMEOUT:-21600}; BLOCK=${BLOCK:-5}
-APP_WALL=${APP_WALL:-24:00:00}; SMALL_WALL=${SMALL_WALL:-12:00:00}; KS_SUB=${KS_SUB:-"5 7"}
+APP_WALL=${APP_WALL:-24:00:00}; SMALL_WALL=${SMALL_WALL:-12:00:00}
 ROOT=$(pwd); JOBS=$ROOT/code/jobs/pbs; mkdir -p "$JOBS" logs
 [ -f code/R/model.R ] && [ -f code/simulation/run_task.R ] || { echo "run this from the repository root"; exit 1; }
 case "$ROOT" in *" "*) echo "the path contains spaces"; exit 1;; esac
@@ -66,7 +65,7 @@ exit \$status
 EOF
   echo "$JOBS/$name.pbs"
 }
-APP="Rscript code/application/run_app.R"
+APP="Rscript code/application/fit_models.R"
 
 case "$sub" in
 setup)
@@ -94,12 +93,15 @@ simulation)
   echo "when simulation and simulation_block are finished: Rscript code/simulation/collect.R"
   ;;
 florida)
-  ## BR and sBR fits with the thin-plate loading of rank 14, then standard errors
   mkdir -p results/florida
   for a in "1 48 190GB $APP_WALL 2" "10 12 47GB $SMALL_WALL 1" "Inf 12 47GB $SMALL_WALL 1"; do set -- $a
-    cmd="$APP \"app='florida'\" p=$1 k=14 ncores=$2 \"stage=c('br','sbr','se')\" \"out.dir='results/florida'\" max.hours=$(maxh "$4" $5)"
-    f=$(write_job florida_p$1 $2 $3 "$4" "$QUEUE" yes "$cmd"); rm -f "${f%.pbs}.resubmits"; echo "florida_p$1: $(qsub "$f")"; done
-  echo "when finished: Rscript code/application/tables_application.R (with results/redsea)"
+    f=$(write_job florida_p$1 $2 $3 "$4" "$QUEUE" yes "$APP \"app='florida'\" p=$1 ncores=$2 max.hours=$(maxh "$4" $5)"); rm -f "${f%.pbs}.resubmits"; echo "florida_p$1: $(qsub "$f")"; done
+  ;;
+redsea)
+  ## the three likelihoods, then the block fits of the BR model with windows of 80 km and with u = 5
+  mkdir -p results/redsea; wall=${RED_WALL:-16:00:00}; r="$APP \"app='redsea'\" ncores=12 max.hours=$(maxh "$wall" 1)"
+  for a in "spectral|\"lik='spectral'\"" "block|\"lik='block'\"" "pairwise|\"lik='pairwise'\"" "block80|\"lik='block'\" w=80 \"stage=c('br','se')\"" "block_u5|\"lik='block'\" u=5 \"stage=c('br','se')\""; do
+    f=$(write_job redsea_${a%%|*} 12 47GB "$wall" "$QUEUE" yes "$r ${a#*|}"); rm -f "${f%.pbs}.resubmits"; echo "redsea_${a%%|*}: $(qsub "$f")"; done
   ;;
 simulation_block)
   load_r; mkdir -p logs/sim_nl_block results/sim_nl_block; tf=code/jobs/sim_tasks_nl_block.txt
@@ -108,26 +110,7 @@ simulation_block)
   nodes=${NODES_BLOCK:-1}; wall=${WALL_BLOCK:-03:00:00}
   cmd="module load nci-parallel/1.0.0a && mpirun -np \$PBS_NCPUS --map-by ppr:12:NUMA:PE=1 nci-parallel --input-file $ROOT/$tf --timeout $TASK_TIMEOUT"
   f=$(write_job sim_nl_block $((48*nodes)) $((190*nodes))GB "$wall" "$QUEUE" no "$cmd"); echo "simulation_block ($ntask tasks, $nodes nodes, $wall): $(qsub "$f")"
-  echo "when simulation and simulation_block are finished: Rscript code/simulation/collect.R; Rscript code/simulation/compare_block.R"
-  ;;
-redsea_checks)
-  ## one job per likelihood in SUB_LIKS
-  SUB_DATA=${SUB_DATA:-data/redsea_sub_gev.rds}; wall=${SUB_WALL:-06:00:00}; mh=$(maxh "$wall" 1); mkdir -p results/redsea_checks
-  sarg="\"app='redsea'\" \"data='$SUB_DATA'\" \"out.dir='results/redsea_checks'\" \"select='loo'\""
-  ## block size and threshold by code/application/block_size.R, then the fits with that choice
-  sbase=$(basename "$SUB_DATA" .rds); cf=results/redsea_checks/${sbase}_blocksize.rds
-  bs="Rscript -e 'f = \"$cf\"; q(status = if(file.exists(f) && isTRUE(readRDS(f)\$choice\$overlap)) 0 else 1)' || Rscript code/application/block_size.R \"data='$SUB_DATA'\" k=5 ncores=12 \"fit.dir='results/redsea_checks'\" \"out='$cf'\""
-  for a in "spectral|" "block|\"lik='block'\" tile.km=0 \"choice='$cf'\"" "pairwise|\"lik='pairwise'\" pair.km=50"; do lab=${a%%|*}; larg=${a#*|}; case " ${SUB_LIKS:-spectral block pairwise} " in *" $lab "*) ;; *) continue;; esac
-    pre=""; if [ "$lab" = block ]; then pre="$bs && "; fi
-    cmd="$pre( for k in $KS_SUB; do $APP $sarg $larg k=\$k ncores=12 \"stage=c('br','sbr','limit','se','loo')\" max.hours=$mh || exit \$?; done ) && $APP $sarg $larg k=0 ncores=12 \"stage='theta'\" max.hours=$mh"
-    f=$(write_job redsea_checks_$lab 12 47GB "$wall" "$QUEUE" yes "$cmd"); rm -f "${f%.pbs}.resubmits"; echo "redsea_checks_$lab: $(qsub "$f")"; done
-  ;;
-redsea)
-  ## graph-Laplacian loading with 20 functions, 5 starts
-  wall=${MEAN_WALL:-16:00:00}; mh=$(maxh "$wall" 1); mkdir -p results/redsea
-  for a in "spectral|" "block|\"lik='block'\" tile.km=0 \"choice='results/redsea_checks/redsea_sub_gev_blocksize.rds'\"" "pairwise|\"lik='pairwise'\" pair.km=50"; do lab=${a%%|*}; larg=${a#*|}
-    cmd="$APP \"app='redsea'\" \"data='data/redsea_sub_gev.rds'\" \"basis='lap'\" k=20 nseed=5 \"out.dir='results/redsea'\" $larg ncores=12 \"stage=c('br','sbr','se','loo')\" max.hours=$mh"
-    f=$(write_job redsea_$lab 12 47GB "$wall" "$QUEUE" yes "$cmd"); rm -f "${f%.pbs}.resubmits"; echo "redsea_$lab: $(qsub "$f")"; done
+  echo "when simulation and simulation_block are finished: Rscript code/simulation/collect.R"
   ;;
 simulation_br)
   load_r; mkdir -p logs/sim_br results/sim_br; tf=code/jobs/sim_tasks_br.txt; : > $tf; per=${BR_PER_TASK:-3}
@@ -149,5 +132,5 @@ status)
   echo "BR: $(ls results/sim_br 2>/dev/null | wc -l) replicate files (results/sim_br)"
   echo "expected: E1 300, E2 3600, E3 7200, BR 1800"; qstat -u "$USER" 2>/dev/null || true
   ;;
-*) echo "unknown subcommand '$sub' (setup | simulation | simulation_block | simulation_br | florida | redsea_checks | redsea | status | help)"; exit 1;;
+*) echo "unknown subcommand '$sub' (setup | simulation | simulation_block | simulation_br | florida | redsea | status | help)"; exit 1;;
 esac

@@ -4,7 +4,7 @@ source("code/R/utils.R"); src(); source("code/simulation/design.R")
 ok = TRUE; chk = function(name, err, tol){ pass = is.finite(err) && err < tol; ok <<- ok && pass
     logf("%-72s %s  (%.2e, tol %.0e)", name, if(pass) "OK  " else "FAIL", err, tol) }
 set.seed(42)
-tru = truths[7,]; M = par2model(to.int(tru)); G = scale.vario(M$Gam, M$xi)
+tru = truths[7,]; M = par2model(tru); G = scale.vario(M$Gam, M$xi)
 
 ## 1. bivariate normal cdf against mvtnorm
 if(requireNamespace("mvtnorm", quietly = TRUE)){
@@ -48,15 +48,7 @@ dd = local({ X1 = matrix(x0, 1); n = 1; D = length(idx); o = 2:D; gi = Gs[o,1]; 
     Hu = cbind(-sum(A) + z1p*sum(al)^2, matrix(-diag(A), n, D-1, byrow = TRUE) + outer(z1p, al^2)); Lu = Gu - 1; Lu[,1] = Lu[,1] - 1
     rbind(Lu/X1, (Hu - Lu)/X1^2) })
 chk("score matching: analytic gradient / diagonal Hessian of log intensity", max(abs(c(dd[1,] - d1n, (dd[2,] - d2n)/pmax(1, abs(d2n))))), 1e-5)
-## 6. limits in the mean loading: xibar -> -Inf gives BR(gamma), xibar -> +Inf gives BR(gamma + Delta^2/2)
-L.xi = 1000
-Xa = simu.angles(50, make.sampler(M$Gam, M$xi))*D; ll.at = function(c0){ xi = M$xi - tru[["xibar"]] + c0; mean(ll.all(scale.vario(M$Gam, xi), xi, Xa)) }
-br.lo = mean(ll.all(M$Gam, rep(0, D), Xa)); br.hi = mean(ll.all(scale.vario(M$Gam, M$xi), rep(0, D), Xa))
-chk("mean loading -> -Inf: BR(gamma) (mean log intensity)", abs(ll.at(-L.xi) - br.lo), 2e-3)
-chk("mean loading -> +Inf: BR(gamma + Delta^2/2) (mean log intensity)", abs(ll.at(L.xi) - br.hi), 1e-6)
-lev = c(-1000, -400, -100, -40, -10, 10, 40)
-logf("   distance of the mean log intensity to its limit (case 7): %s", paste(sprintf("%g: %.1e", lev, abs(sapply(lev, ll.at) - ifelse(lev < 0, br.lo, br.hi))), collapse = ", "))
-## 7. sampler: margins D E[w_i] = 1 and D E[max(w_i, w_j)] = theta_ij (angles); max-stable -log P(Z_i <= 1, Z_j <= 1) = theta_ij
+## 6. sampler: margins D E[w_i] = 1 and D E[max(w_i, w_j)] = theta_ij (angles); max-stable -log P(Z_i <= 1, Z_j <= 1) = theta_ij
 Ss = make.sampler(M$Gam[idx, idx], M$xi[idx]); W = simu.angles(4e4, Ss); th = sapply(list(c(1,2), c(2,3), c(4,5)), function(q) theta.pair(M$Gam[idx[q[1]], idx[q[2]]], M$xi[idx[q[1]]], M$xi[idx[q[2]]]))
 the = sapply(list(c(1,2), c(2,3), c(4,5)), function(q) length(idx)*mean(pmax(W[,q[1]], W[,q[2]])))
 chk("sampler (angles, 4e4): D E[w_i] = 1", max(abs(length(idx)*colMeans(W) - 1)), 0.03)
@@ -65,6 +57,6 @@ Zm = simu.maxstable(2e4, Ss); thm = sapply(list(c(1,2), c(2,3), c(4,5)), functio
 chk("sampler (max-stable, 2e4): -log P(Z_i <= 1, Z_j <= 1) = theta_ij", max(abs(thm - th)), 0.04)
 chk("sampler (max-stable, 2e4): unit Frechet margins, P(Z_i <= 1) = exp(-1)", max(abs(colMeans(Zm <= 1) - exp(-1))), 0.012)
 Rp = simu.rpareto(2000, Ss, 3); chk(sprintf("r_3-Pareto: r_3(X) >= 1 and r_3 unit Pareto (acceptance %.2f)", Rp$acc), abs(mean(1/r.p(Rp$X, 3) <= 0.5) - 0.5) + any(r.p(Rp$X, 3) < 1), 0.04)
-## 8. design
+## 7. design
 chk("E1 uses 1,202 pairs", abs(nrow(pairs.E1) - 1202), 0.5)
 logf(if(ok) "ALL CHECKS PASSED" else "SOME CHECKS FAILED")

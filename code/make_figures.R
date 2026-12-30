@@ -8,8 +8,5 @@ steps = c("simulation/plot_illustrations.R",      # Figures 1(a), 2
           "application/extcoef_empirical.R",
           "application/extcoef_fitted.R",
           "application/plot_extcoef_maps.R",      # Figures 8, 9, supplement
-          "application/tables_application.R",
-          "application/stability_br.R",
-          "application/tables_redsea_checks.R",
-          "application/redsea_theta_by_lag.R")
+          "application/tables_application.R")
 for(s in steps){ cat("====", s, "\n"); if(system2("Rscript", file.path("code", s)) != 0) stop(s, " failed") }

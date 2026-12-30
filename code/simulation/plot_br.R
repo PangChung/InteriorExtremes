@@ -7,7 +7,7 @@ suppressMessages({ library(ggplot2); library(tidyr) })
 files = list.files("results/sim_br", pattern = "^BR_c.*\\.rds$", full.names = TRUE)
 if(length(files)){
     E = do.call(rbind, lapply(files, function(f){ r = readRDS(f)
-        do.call(rbind, lapply(names(r$fits), function(m){ z = r$fits[[m]]
+        do.call(rbind, lapply(setdiff(names(r$fits), "block_u20"), function(m){ z = r$fits[[m]]
             data.frame(case = r$case, rep = r$rep, method = m, lambda = z$est[1], vartheta = z$est[2], true.lambda = r$truth[1], true.vartheta = r$truth[2],
                        n.obs = z$n.obs, value = z$value, conv = z$conv, n.agree = sum((z$start.values - z$value)*z$n.obs < 0.01), theta.mae = z$theta.mae, sec = z$sec,
                        sim.sec = r$info$sim.sec, row.names = NULL) })) }))

@@ -3,7 +3,7 @@
 ##   W(s) = exp{Y(s) - a(s)},  a(s) = log 2 + {Sigma(s,s) + xi(s)^2}/2 + log Phi(xi(s)).
 ## The model depends on (gamma, xi) only. The skew-normal scale matrix Sigma + xi xi' has semivariogram
 ## gamma_ij + (xi_i - xi_j)^2/2, called the scale semivariogram below.
-## Loading: xi(s) = xibar + sum_j b_j K_j(s), with basis functions K_j; xi = 0 is the Brown-Resnick (BR) model.
+## Loading: xi(s) = 1 + sum_j b_j K_j(s), with basis functions K_j of mean zero; b = 0 gives the Brown-Resnick (BR) model.
 ## Functions take the semivariogram matrix Gam = [gamma(s_i - s_j)] and the loading vector xi.
 
 ## ---------- semivariograms, basis, loading ----------
@@ -11,9 +11,9 @@ vario.iso <- function(D0, lambda, vartheta) (D0/lambda)^vartheta                
 aniso.mat <- function(zeta, m) matrix(c(cos(zeta), m*sin(zeta), -sin(zeta), m*cos(zeta)), 2, 2)
 vario.aniso <- function(loc, lambda, vartheta, zeta, m) (as.matrix(dist(loc %*% t(aniso.mat(zeta, m))))/lambda)^vartheta
 scale.vario <- function(Gam, xi) Gam + outer(xi, xi, "-")^2/2
-## Brown-Resnick approximation of the sBR model M = list(Gam, xi), of second order in xi, with semivariogram
-## gamma_ij + (1/2 - 1/pi)(xi_i - xi_j)^2; used for starting values
-br.surrogate <- function(M) list(Gam = M$Gam + (0.5 - 1/pi)*outer(M$xi, M$xi, "-")^2, xi = 0*M$xi)
+## Brown-Resnick model with semivariogram gamma_ij + (1/2 - 1/pi)(xi_i - xi_j)^2, close to the sBR model M = list(Gam, xi) for small loadings;
+## used only for the starting values of the sBR fits
+start.model <- function(M) list(Gam = M$Gam + (0.5 - 1/pi)*outer(M$xi, M$xi, "-")^2, xi = 0*M$xi)
 
 ## ---------- spectral log-intensity (conditioning on one site) ----------
 ## Log intensity (exponent-measure density) at the rows of X (all sites observed), conditioning on site 1:
@@ -116,26 +116,13 @@ r.p <- function(X, p){ X = as.matrix(X); if(is.infinite(p)) return(apply(X, 1, m
     m = apply(X, 1, max); m*rowMeans((X/m)^p)^(1/p) }
 
 ## ---------- blocks of sites (block spectral likelihood, code/R/objectives.R) ----------
-## overlap = FALSE: square tiles of side w (units of loc); overlap = TRUE: one window of side w centred at every site
-## (duplicates removed). Blocks with fewer than min.size sites are dropped.
-tile.blocks <- function(loc, w, min.size = 3, overlap = FALSE){
-    B = if(overlap) unique(lapply(seq_len(nrow(loc)), function(i) which(abs(loc[,1] - loc[i,1]) <= w/2 + 1e-9 & abs(loc[,2] - loc[i,2]) <= w/2 + 1e-9))) else {
-        key = paste(floor((loc[,1] - min(loc[,1]))/w + 1e-9), floor((loc[,2] - min(loc[,2]))/w + 1e-9)); unname(split(seq_len(nrow(loc)), key)) }
+## one window of side w (units of loc) centred at every site (duplicates removed); windows with fewer than min.size sites are dropped
+tile.blocks <- function(loc, w, min.size = 3){ B = unique(lapply(seq_len(nrow(loc)), function(i) which(abs(loc[,1] - loc[i,1]) <= w/2 + 1e-9 & abs(loc[,2] - loc[i,2]) <= w/2 + 1e-9)))
     B[lengths(B) >= min.size] }
 ## median distance between two sites of the same block, the starting value of the range in block fits
 block.lag <- function(loc, blocks) median(unlist(lapply(blocks, function(B) c(dist(loc[B,,drop=FALSE])))))
 
-## ---------- local loading basis (basis = 'local' of code/application/run_app.R; not used in the paper) ----------
-## Wendland bumps (1 - t)^4 (4t + 1), t = d/(r.fac s), on a square grid of knots of spacing s; linear terms projected out,
-## orthonormal, unit sd over the sites
-local.basis <- function(loc, s, r.fac = 1.5){ P = prcomp(loc)$x
-    g = as.matrix(expand.grid(seq(min(P[,1]) - s/2, max(P[,1]) + s/2, by = s), seq(min(P[,2]) - s/2, max(P[,2]) + s/2, by = s)))
-    dk = sqrt(outer(P[,1], g[,1], "-")^2 + outer(P[,2], g[,2], "-")^2); dk = dk[, apply(dk, 2, min) <= s/2, drop = FALSE]
-    t = pmin(dk/(r.fac*s), 1); Phi = (1 - t)^4*(4*t + 1); xy = cbind(1, scale(loc, scale = FALSE))
-    q = qr(Phi - xy %*% solve(crossprod(xy), crossprod(xy, Phi)), tol = 1e-7)
-    structure(qr.Q(q)[, seq_len(q$rank), drop = FALSE]*sqrt(nrow(loc)), n.knots = ncol(dk)) }
-
-## ---------- graph-Laplacian loading basis (basis = 'lap' of code/application/run_app.R; Red Sea) ----------
+## ---------- graph-Laplacian loading basis (Red Sea) ----------
 ## The m smoothest eigenvectors of the graph Laplacian of the sites (Gaussian weights with bandwidth sig, neighbours within nb),
 ## which follow the shape of the region. They are computed on the core of the region (sites with at least core.min others within
 ## 45 km) and extended to the remaining sites by averaging over neighbours; linear terms projected out, orthonormal, unit sd.

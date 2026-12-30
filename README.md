@@ -36,24 +36,28 @@ redraws all figures and rewrites the tables from the files in `data/` and `resul
 | Supplement Figure 1 | `code/simulation/plot_br.R` |
 | Figures 8, 9; Supplement Figures 4, 5, 9 | `code/application/extcoef_fitted.R`, then `code/application/plot_extcoef_maps.R` |
 | Table 1 | `code/simulation/acceptance_rates.R` |
-| Tables 2, 3; Supplement Tables 3, 4 | `code/application/tables_application.R` |
+| Tables 2, 3; Supplement Tables 2, 3, 4 | `code/application/tables_application.R` |
 | Supplement Table 1 | `code/simulation/tables_simulation.R` |
-| Supplement Table 2 | `code/application/stability_br.R` |
 | Supplement Table 5, constant c_B | `code/simulation/overwriting_constant.R` |
-| Max-stability test (Section 6.2) | `code/application/koh_test.R` (needs the daily temperatures, not in the repository) |
+| Max-stability test of the Red Sea data | `code/application/koh_test.R` (needs the daily temperatures, not in the repository) |
 
 ## Repeating the simulations and fits
 
-`code/jobs/submit.sh` lists the jobs and writes their output to `results/`. The simulation study has 300 replicates per case and
-needs a cluster; a single replicate runs on a laptop, for example
+The models of the two applications are fitted by `code/application/fit_models.R`, for example
+
+```
+Rscript code/application/fit_models.R "app='redsea'" "lik='block'" ncores=12
+```
+
+The simulation study has 300 replicates per case and needs a cluster (`code/jobs/submit.sh`); a single replicate runs on a laptop:
 
 ```
 Rscript code/simulation/run_task.R "exp='E2'" case=5 reps=1
 ```
 
 The output of the individual replicates is not stored in the repository; `code/simulation/collect.R` turns it into
-`results/sim_estimates.csv.gz`, which has one row per fit. The same holds for the simulations of the
-truncated extremal-t model (`code/truncated_t/simulation_studies.R` and `code/truncated_t/simulation_study_pareto_truncT.R`).
+`results/sim_estimates.csv.gz`, which has one row per fit. The same holds for the simulations of the truncated extremal-t model
+(`code/truncated_t/simulation_studies.R` and `code/truncated_t/simulation_study_pareto_truncT.R`).
 
 ## Software
 

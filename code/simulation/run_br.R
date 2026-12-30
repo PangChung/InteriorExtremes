@@ -2,16 +2,16 @@
 ## gamma(h) = (|h|/lambda)^vartheta, cases 1-6: lambda in {3, 6}, vartheta in {0.5, 1, 1.5} (lambda varies fastest).
 ## Methods:
 ##   spectral_u30             spectral likelihood, events mean(z) > 30
-##   block_u20, block_u30     block spectral likelihood, one 3 x 3 window centred at every site, events mean_B(z) > u
+##   block_u30                block spectral likelihood, one 3 x 3 window centred at every site, events mean_B(z) > u
 ##   pairwise                 pairwise likelihood over the pairs at distance <= 2 sqrt(2)
 ## Fits: Nelder-Mead in transformed (lambda, vartheta) from four starts, with restarts from the best. Existing files are skipped.
 ##   Rscript code/simulation/run_br.R case=1 "reps=1:5"          -> results/sim_br/BR_c01_r001.rds, ...
 source("code/R/utils.R"); src()
-A = parse.args(list(case = 1, reps = 1, out.dir = "results/sim_br", methods = c("spectral_u30", "block_u20", "block_u30", "pairwise"),
+A = parse.args(list(case = 1, reps = 1, out.dir = "results/sim_br", methods = c("spectral_u30", "block_u30", "pairwise"),
                     maxit = 2000, n.polish = 5))
 SI = readRDS("data/sim_inputs.rds"); coord = SI$coord; D = nrow(coord); D0 = as.matrix(dist(coord))
 truths = as.matrix(expand.grid(lambda = c(3, 6), vartheta = c(0.5, 1, 1.5)))
-n = 500; u.spec = 30; u.block = c(20, 30); blocks = tile.blocks(coord, 3, overlap = TRUE)
+n = 500; u.spec = 30; u.block = 30; blocks = tile.blocks(coord, 3)
 pairs = which(upper.tri(D0) & D0 <= 2*sqrt(2) + 1e-8, arr.ind = TRUE); stopifnot(nrow(pairs) == 2268)
 set.seed(1); pairs.theta = t(replicate(60, sort(sample(D, 2))))                    # pairs for the extremal-coefficient error (as in design.R)
 lb = c(0.01, 0.01); ub = c(Inf, 1.99); starts = list(c(sqrt(2), 0.5), c(sqrt(2), 1), c(4.5, 0.5), c(4.5, 1))
@@ -29,7 +29,7 @@ obj.pairwise.br = function(Z){ x1 = c(Z[, pairs[,1]]); x2 = c(Z[, pairs[,2]]); i
     function(q){ if(any(q < lb | q > ub)) return(Inf); v = ldens.pair.br(x1, x2, sqrt(2*vario.iso(D0[pairs], q[1], q[2]))[ip])
         if(all(is.finite(v))) -mean(v) else Inf } }
 
-fit.br = function(obj, n.obs){ t0 = proc.time()[3]; fn = function(z){ v = n.obs*obj(p.of(z)); if(is.finite(v)) v else 1e15 }
+fit.four = function(obj, n.obs){ t0 = proc.time()[3]; fn = function(z){ v = n.obs*obj(p.of(z)); if(is.finite(v)) v else 1e15 }
     run = function(p0){ r = optim(z.of(p0), fn, method = "Nelder-Mead", control = list(reltol = 1e-14, maxit = A$maxit))
         list(par = p.of(r$par), value = r$value/n.obs, conv = r$convergence, evals = unname(r$counts[1])) }
     st = lapply(starts, run); v = sapply(st, `[[`, "value"); cur = st[[which.min(v)]]; npol = 0; evals = sum(sapply(st, `[[`, "evals"))
@@ -47,10 +47,10 @@ for(rep in A$reps){
     Z = simu.maxstable(n, make.sampler(M0$Gam, M0$xi)); info = list(sim.sec = unname(proc.time()[3] - t0)); fits = list()
     sel = rowMeans(Z) > u.spec; info$n.exc.u30 = sum(sel)
     if("spectral_u30" %in% A$methods){ if(sum(sel) < 3) sel = rank(-rowMeans(Z)) <= 3
-        fits$spectral_u30 = fit.br(obj.spectral(make.ll(Z[sel,,drop = FALSE]/u.spec), par2model, lb, ub), sum(sel)) }
+        fits$spectral_u30 = fit.four(obj.spectral(make.ll(Z[sel,,drop = FALSE]/u.spec), par2model, lb, ub), sum(sel)) }
     for(u in u.block){ nm = sprintf("block_u%g", u); bd = block.data(Z, blocks, u); info[[sprintf("n.block.u%g", u)]] = bd$n
-        if(nm %in% A$methods) fits[[nm]] = fit.br(obj.spectral(make.ll.block(bd), par2model, lb, ub), bd$n) }
-    if("pairwise" %in% A$methods) fits$pairwise = fit.br(obj.pairwise.br(Z), n*nrow(pairs))
+        if(nm %in% A$methods) fits[[nm]] = fit.four(obj.spectral(make.ll.block(bd), par2model, lb, ub), bd$n) }
+    if("pairwise" %in% A$methods) fits$pairwise = fit.four(obj.pairwise.br(Z), n*nrow(pairs))
     saveRDS(list(exp = "BR", case = A$case, rep = rep, seed = seed, truth = tru, info = info, fits = fits, n = n, n.pairs = nrow(pairs)), f)
     logf("BR case %d rep %d: %s | sim %.0fs, %.1f min", A$case, rep,
          paste(sprintf("%s [%s] %.0fs", names(fits), sapply(fits, function(z) paste(sprintf("%.2f", z$est), collapse = " ")), sapply(fits, `[[`, "sec")), collapse = "; "),

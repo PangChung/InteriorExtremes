@@ -23,8 +23,6 @@ results/sim_nl/
 results/sim_nl_block/
 results/sim_br/
 results/extcoef_fitted/
-results/sim_block_compare.rds
-results/sim_figures.pdf
 Rplots.pdf
 
 # earlier versions, kept locally

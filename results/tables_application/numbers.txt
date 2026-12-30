@@ -1,0 +1,13 @@
+Florida p = 1: 2850 events in 549 storms
+Florida p = 10: 36 events in 24 storms
+Florida p = Inf: 18 events in 11 storms
+Red Sea, spectral: 6 terms from 6 years
+Red Sea, block: 858 terms from 15 years
+Red Sea, pairwise: 31 terms from 31 years
+Florida p = 1: mean absolute difference from the empirical coefficients BR 0.046, sBR 0.045; sBR closer on average for 414 of 486 reference sites; largest |sBR - BR| 0.046
+Florida p = 10: mean absolute difference from the empirical coefficients BR 0.049, sBR 0.054; sBR closer on average for 0 of 486 reference sites; largest |sBR - BR| 0.062
+Florida p = Inf: mean absolute difference from the empirical coefficients BR 0.051, sBR 0.056; sBR closer on average for 0 of 486 reference sites; largest |sBR - BR| 0.079
+Red Sea, spectral: mean absolute difference from the empirical coefficients BR 0.174, sBR 0.173; sBR closer on average for 188 of 299 reference sites; largest |sBR - BR| 0.122
+Red Sea, block: mean absolute difference from the empirical coefficients BR 0.193, sBR 0.186; sBR closer on average for 270 of 299 reference sites; largest |sBR - BR| 0.158
+Red Sea, pairwise: mean absolute difference from the empirical coefficients BR 0.191, sBR 0.177; sBR closer on average for 253 of 299 reference sites; largest |sBR - BR| 0.208
+Red Sea, BR fits: mean absolute difference between the block spectral and pairwise coefficients 0.014

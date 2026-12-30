@@ -2,7 +2,7 @@
 ## Statistic: Anderson-Darling distance between the yearly values max_s log z_sm and a Gumbel(mu_S, 1) distribution.
 ## Null distribution: parametric bootstrap. Each replicate simulates 31 max-stable vectors from the empirical angular measure of the
 ## daily anomalies (radius above its p-quantile, empirical-likelihood weights), puts them on the fitted GEV margins, refits the
-## margins and recomputes the statistic. Writes results/tables_redsea_checks/koh_test_B<B>_p<p>.rds.
+## margins and recomputes the statistic. Writes results/koh_test/koh_test_B<B>_p<p>.rds.
 ## The daily temperatures (data/raw/redsea_sst.rds) are not in the repository.
 ##   Rscript code/application/koh_test.R B=500 ncores=8 p=0.9
 source("code/R/utils.R"); A = parse.args(list(B = 200, ncores = 8, p = 0.9, seed = 1, S = "all"))
@@ -52,4 +52,4 @@ pv = (1 + sum(T[, "A2"] >= obs[1]))/(A$B + 1)
 cat(sprintf("B = %d (%.0f s): p-value %.3f; bootstrap A2 quantiles 50/90/95/99%%: %s; xi-hat mean %.3f (fitted %.3f); mu_S boot mean %.3f\n",
             A$B, proc.time()[3] - t0, pv, paste(sprintf("%.3f", quantile(T[, "A2"], c(.5, .9, .95, .99))), collapse = "/"), mean(T[, "xi"]), g$xi, mean(T[, "mu"])))
 saveRDS(list(obs = obs, boot = T, p.value = pv, args = A, n0 = n0, el = el[c("ok", "it", "err")]),
-        file.path("results/tables_redsea_checks", sprintf("koh_test_B%d_p%g.rds", A$B, A$p)))
+        file.path("results/koh_test", sprintf("koh_test_B%d_p%g.rds", A$B, A$p)))

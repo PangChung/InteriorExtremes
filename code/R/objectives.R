@@ -51,13 +51,7 @@ make.ll.block <- function(bd) function(G, xi) unlist(lapply(seq_along(bd$Bs), fu
 make.ll.pair <- function(Z, pairs){ x1 = c(Z[, pairs[,1]]); x2 = c(Z[, pairs[,2]]); n = nrow(Z); ip = rep(seq_len(nrow(pairs)), each = n); row = rep(seq_len(n), nrow(pairs))
     function(G, xi){ a = xi[pairs[,1]]; b = xi[pairs[,2]]; c(rowsum(ldens.pair(x1, x2, G[pairs] - (a - b)^2/2, a, b, ip), row)) } }
 
-## joint sandwich (Godambe) covariance of composite-likelihood estimators fitted to the same clustered data.
-## cl.scores(f, q, cl): cluster scores and Hessian of sum f at the estimate q; f(q) returns one log-likelihood value per term and
-## cl gives the cluster (row of Z) of each term. godambe.cov(G): joint covariance of the fits in the list G, with blocks
-## H_a^-1 J_ab H_b^-1; NULL if a derivative is not finite or a Hessian is not negative definite.
-cl.scores <- function(f, q, cl){ S = numDeriv::jacobian(f, q, method = "simple"); H = numDeriv::hessian(function(t) sum(f(t)), q, method.args = list(r = 2, d = 0.01))
-    list(s = rowsum(S, cl), H = H) }
-godambe.cov <- function(G){ if(any(sapply(G, function(g) !all(is.finite(g$s)) || !all(is.finite(g$H)) || max(eigen(g$H, symmetric = TRUE, only.values = TRUE)$values) >= 0))) return(NULL)
-    cls = sort(unique(unlist(lapply(G, function(g) as.numeric(rownames(g$s))))))
-    P = do.call(cbind, lapply(G, function(g){ M = matrix(0, length(cls), ncol(g$s)); M[match(as.numeric(rownames(g$s)), cls),] = g$s; M %*% solve(g$H) }))
-    crossprod(P) }
+## sandwich standard errors of a block fit at the estimate q: f(q) returns the log-likelihood terms, cl their cluster (row of Z)
+sandwich.se <- function(f, q, cl){ S = rowsum(numDeriv::jacobian(f, q, method = "simple"), cl); H = numDeriv::hessian(function(t) sum(f(t)), q, method.args = list(r = 2, d = 0.01))
+    if(!all(is.finite(S)) || !all(is.finite(H)) || max(eigen(H, symmetric = TRUE, only.values = TRUE)$values) >= 0) return(rep(NA, length(q)))
+    sqrt(diag(crossprod(S %*% solve(H)))) }
