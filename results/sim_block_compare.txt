@@ -1,0 +1,102 @@
+Block spectral likelihood (overlapping windows: 3 x 3 block_u<u>, E2 also 5 x 5 block5_u<u>) against the full spectral and pairwise likelihoods,
+paired by replicate (same data).
+events: exceedances (spectral), block-events (block), pairs x days (pairwise); lambda: median relative error; b.ratio: median |b_hat|/|b|;
+median.b: median |b_hat| (the only b summary for b = 0); theta.mae: median extremal-coefficient MAE over 60 random pairs; sec: median fit time
+
+=== E1 (n = 500, lambda 3, vartheta 1)
+             fits events lambda vartheta b.ratio b.rmse wrong.sign median.b
+spectral_u30  300     18    +3%   -0.010    0.58   0.69         12     0.77
+pairwise      300 601000    -0%   +0.007    1.00   0.06          0     1.33
+block_u20     300   5534    +6%   -0.030    0.92   0.15          0     1.21
+block_u30     300   3696    +4%   -0.024    0.94   0.15          0     1.24
+             theta.mae  sec
+spectral_u30    0.0444    5
+pairwise        0.0043 1081
+block_u20       0.0202   26
+block_u30       0.0153   24
+
+=== E2 (n = 2000), the 8 skewed cases pooled
+              fits events lambda vartheta b.ratio b.rmse wrong.sign median.b
+spectral_u30  2400     69   -26%   +0.086    0.69   0.44          0     0.91
+spectral_u100 2400     20   -24%   +0.078    0.80   0.32          0     1.06
+block_u20     2400  22178    +2%   -0.023    0.95   0.08          0     1.25
+block_u30     2400  14850    +1%   -0.017    0.96   0.07          0     1.27
+block_u100    2400   4482    +1%   -0.006    0.99   0.08          0     1.31
+block5_u30    2400  14969    -8%   +0.007    0.87   0.18          0     1.15
+block5_u100   2400   4485    -5%   +0.004    0.94   0.11          0     1.24
+              theta.mae sec
+spectral_u30     0.0566   4
+spectral_u100    0.0489   4
+block_u20        0.0123  33
+block_u30        0.0095  30
+block_u100       0.0107  23
+block5_u30       0.0203  50
+block5_u100      0.0136  38
+
+=== E2, Brown-Resnick cases 1-4 (b = 0)
+              fits events lambda vartheta b.ratio b.rmse wrong.sign median.b
+spectral_u30  1200     68    +9%   -0.029       -   0.16          -     0.15
+spectral_u100 1200     20    +6%   -0.026       -   0.22          -     0.20
+block_u20     1200  22145    +5%   -0.020       -   0.21          -     0.20
+block_u30     1200  14880    +5%   -0.020       -   0.23          -     0.22
+block_u100    1200   4484    +7%   -0.028       -   0.32          -     0.30
+block5_u30    1200  14943    +5%   -0.019       -   0.19          -     0.18
+block5_u100   1200   4495    +6%   -0.023       -   0.27          -     0.25
+              theta.mae sec
+spectral_u30     0.0171   5
+spectral_u100    0.0139   4
+block_u20        0.0103  44
+block_u30        0.0106  39
+block_u100       0.0164  29
+block5_u30       0.0098  47
+block5_u100      0.0135  32
+
+=== E2 by case: median |b_hat|/|b| (median relative lambda error)
+   lambda vartheta bcase spectral_u30 spectral_u100 block_u20  block_u30 
+5  5      1        2     0.67 (-15%)  0.78 (-15%)   0.94 (+3%) 0.96 (+3%)
+6  10     1        2     0.74 (-39%)  0.85 (-34%)   0.96 (+2%) 0.97 (+1%)
+7  5      1.5      2     0.60 (-14%)  0.73 (-13%)   0.94 (+2%) 0.96 (+1%)
+8  10     1.5      2     0.74 (-41%)  0.85 (-37%)   0.96 (+1%) 0.97 (+1%)
+9  5      1        3     0.66 (-19%)  0.78 (-19%)   0.93 (+3%) 0.95 (+2%)
+10 10     1        3     0.74 (-43%)  0.84 (-40%)   0.95 (+2%) 0.96 (+1%)
+11 5      1.5      3     0.60 (-17%)  0.73 (-16%)   0.93 (+2%) 0.95 (+1%)
+12 10     1.5      3     0.74 (-45%)  0.85 (-41%)   0.95 (+2%) 0.96 (+1%)
+   block_u100 block5_u30  block5_u100
+5  0.99 (+0%) 0.86 (-3%)  0.94 (-2%) 
+6  0.99 (+1%) 0.90 (-10%) 0.95 (-5%) 
+7  0.99 (+1%) 0.86 (-4%)  0.94 (-2%) 
+8  0.99 (+1%) 0.90 (-14%) 0.96 (-7%) 
+9  0.99 (+1%) 0.84 (-6%)  0.92 (-5%) 
+10 0.99 (+1%) 0.87 (-17%) 0.94 (-10%)
+11 0.98 (+0%) 0.84 (-7%)  0.92 (-4%) 
+12 0.99 (+0%) 0.88 (-21%) 0.94 (-13%)
+
+=== Sandwich calibration: sqrt(mean sandwich variance) / Monte Carlo sd, median over cases (E2) or E1
+                            lambda vartheta   b1   b2   b3   b4 theta.h1
+E1 block_u20                  0.97     0.97 0.94 1.05 1.05 1.07     0.98
+E1 block_u30                  0.97     0.97 0.95 1.05 1.01 1.05     0.94
+E1 block_u30 - block_u20      0.98     0.96 0.98 0.96 0.96 0.97     0.97
+E2 block_u100                 1.01     0.99 0.93 0.97 0.98 0.95     1.00
+E2 block_u20                  1.04     1.03 1.00 0.98 0.99 0.99     0.99
+E2 block_u30                  1.04     1.03 0.99 0.99 1.00 0.98     1.01
+E2 block_u30 - block_u100     1.03     1.01 0.96 0.97 0.99 0.95     0.99
+E2 block_u30 - block_u20      1.02     1.01 1.00 1.01 1.05 1.01     1.02
+E2 block5_u100                0.99     0.98 0.94 0.90 0.96 0.94     0.99
+E2 block5_u100 - block_u100   0.97     0.99 0.98 0.96 0.98 0.97     1.01
+E2 block5_u30                 1.04     1.02 1.02 0.97 0.98 1.00     1.01
+E2 block5_u30 - block_u30     1.01     1.03 1.03 1.04 1.01 1.03     1.02
+E2 block5_u30 - block5_u100   0.98     1.00 0.95 0.95 0.98 0.95     0.97
+                            theta.h2
+E1 block_u20                    0.98
+E1 block_u30                    0.95
+E1 block_u30 - block_u20        0.95
+E2 block_u100                   0.99
+E2 block_u20                    0.99
+E2 block_u30                    1.01
+E2 block_u30 - block_u100       0.98
+E2 block_u30 - block_u20        1.02
+E2 block5_u100                  0.99
+E2 block5_u100 - block_u100     1.00
+E2 block5_u30                   1.01
+E2 block5_u30 - block_u30       1.03
+E2 block5_u30 - block5_u100     0.97

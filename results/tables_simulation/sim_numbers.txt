@@ -1,0 +1,131 @@
+rows per setting/method:      E1 block_u20     E1 block_u30      E1 pairwise  E1 spectral_u30               300              300              300              300     E2 block_u100     E2 block_u20     E2 block_u30   E2 block5_u100              3600             3600             3600             3600     E2 block5_u30 E2 spectral_u100  E2 spectral_u30      E3_r0 score              3600             3600             3600             3600    E3_r0 spectral      E3_r3 score   E3_r3 spectral              3600             3600             3600 
+b case 1 (-0.5,-1,0.5,0.5): sd(xi) 1.32, xi range [-2.30, 3.09], 25% of sites with xi < 0, max |xi_i - xi_j| 5.40
+b case 2 (0,0,0,0): sd(xi) 0.00, xi range [1.00, 1.00], 0% of sites with xi < 0, max |xi_i - xi_j| 0.00
+b case 3 (-0.5,0.5,-0.5,1): sd(xi) 1.32, xi range [-3.27, 3.45], 22% of sites with xi < 0, max |xi_i - xi_j| 6.71
+
+== Per setting (all cases pooled) ==
+E1/spectral_u30        fits 300; events median 18 (range 5-33); median sec 5.4; theta-MAE mean 0.0452; flips 12 of 300
+    lambda rel. bias 3.1% to 3.1%; rel. sd 5.9%-5.9%; vartheta bias -0.011 to -0.011; b max|bias| 0.416; b max|median error| 0.375; mean IQR 0.118
+    b != 0: median ||b_hat||/||b|| 0.58 to 0.58; median cos 0.9889 to 0.9889
+E1/pairwise            fits 300; events median 601000 (range 601000-601000); median sec 1081.5; theta-MAE mean 0.0049; flips 0 of 300
+    lambda rel. bias -0.6% to -0.6%; rel. sd 1.5%-1.5%; vartheta bias 0.008 to 0.008; b max|bias| 0.011; b max|median error| 0.010; mean IQR 0.040
+    b != 0: median ||b_hat||/||b|| 1.00 to 1.00; median cos 0.9995 to 0.9995
+E1/block_u20           fits 300; events median 5534.5 (range 4304-7748); median sec 26.0; theta-MAE mean 0.0202; flips 0 of 300
+    lambda rel. bias 5.6% to 5.6%; rel. sd 3.9%-3.9%; vartheta bias -0.030 to -0.030; b max|bias| 0.083; b max|median error| 0.083; mean IQR 0.070
+    b != 0: median ||b_hat||/||b|| 0.92 to 0.92; median cos 0.9983 to 0.9983
+E1/block_u30           fits 300; events median 3696.5 (range 2667-5369); median sec 23.9; theta-MAE mean 0.0164; flips 0 of 300
+    lambda rel. bias 4.1% to 4.1%; rel. sd 4.6%-4.6%; vartheta bias -0.022 to -0.022; b max|bias| 0.062; b max|median error| 0.062; mean IQR 0.085
+    b != 0: median ||b_hat||/||b|| 0.94 to 0.94; median cos 0.9976 to 0.9976
+E2/spectral_u30        fits 3600; events median 69 (range 42-102); median sec 4.3; theta-MAE mean 0.0515; flips 0 of 2400
+    lambda rel. bias -44.7% to 11.6%; rel. sd 2.0%-4.5%; vartheta bias -0.067 to 0.181; b max|bias| 0.397; b max|median error| 0.395; mean IQR 0.072
+    b != 0: median ||b_hat||/||b|| 0.60 to 0.74; median cos 0.9933 to 0.9982
+E2/spectral_u100       fits 3600; events median 20 (range 6-40); median sec 3.7; theta-MAE mean 0.0438; flips 0 of 2400
+    lambda rel. bias -40.7% to 8.6%; rel. sd 3.7%-11.8%; vartheta bias -0.049 to 0.159; b max|bias| 0.277; b max|median error| 0.261; mean IQR 0.105
+    b != 0: median ||b_hat||/||b|| 0.73 to 0.85; median cos 0.9947 to 0.9986
+E2/block_u20           fits 3600; events median 22159 (range 16698-27849); median sec 36.8; theta-MAE mean 0.0121; flips 0 of 2400
+    lambda rel. bias 1.2% to 6.3%; rel. sd 1.9%-4.0%; vartheta bias -0.040 to -0.012; b max|bias| 0.065; b max|median error| 0.065; mean IQR 0.064
+    b != 0: median ||b_hat||/||b|| 0.93 to 0.96; median cos 0.9996 to 0.9999
+E2/block_u30           fits 3600; events median 14859 (range 10837-19933); median sec 32.6; theta-MAE mean 0.0106; flips 0 of 2400
+    lambda rel. bias 1.0% to 6.5%; rel. sd 2.3%-4.9%; vartheta bias -0.029 to -0.009; b max|bias| 0.047; b max|median error| 0.047; mean IQR 0.073
+    b != 0: median ||b_hat||/||b|| 0.95 to 0.97; median cos 0.9995 to 0.9999
+E2/block_u100          fits 3600; events median 4483 (range 2159-7278); median sec 24.6; theta-MAE mean 0.0140; flips 0 of 2400
+    lambda rel. bias 0.4% to 11.0%; rel. sd 4.4%-9.0%; vartheta bias -0.032 to -0.003; b max|bias| 0.025; b max|median error| 0.036; mean IQR 0.109
+    b != 0: median ||b_hat||/||b|| 0.98 to 0.99; median cos 0.9985 to 0.9997
+E2/block5_u30          fits 3600; events median 14958.5 (range 10748-20001); median sec 49.2; theta-MAE mean 0.0193; flips 0 of 2400
+    lambda rel. bias -21.0% to 5.7%; rel. sd 2.0%-4.5%; vartheta bias -0.025 to 0.042; b max|bias| 0.163; b max|median error| 0.163; mean IQR 0.061
+    b != 0: median ||b_hat||/||b|| 0.84 to 0.90; median cos 0.9994 to 0.9999
+E2/block5_u100         fits 3600; events median 4489.5 (range 2041-7449); median sec 35.6; theta-MAE mean 0.0157; flips 0 of 2400
+    lambda rel. bias -13.6% to 8.5%; rel. sd 3.9%-8.4%; vartheta bias -0.025 to 0.026; b max|bias| 0.080; b max|median error| 0.082; mean IQR 0.091
+    b != 0: median ||b_hat||/||b|| 0.92 to 0.96; median cos 0.9989 to 0.9998
+E3_r0/spectral         fits 3600; events median 100 (range 100-100); median sec 5.5; theta-MAE mean 0.0045; flips 0 of 2400
+    lambda rel. bias -0.0% to 1.4%; rel. sd 1.5%-3.6%; vartheta bias -0.005 to 0.000; b max|bias| 0.008; b max|median error| 0.008; mean IQR 0.042
+    b != 0: median ||b_hat||/||b|| 1.00 to 1.00; median cos 0.9999 to 1.0000
+E3_r0/score            fits 3600; events median 100 (range 100-100); median sec 6.9; theta-MAE mean 0.0161; flips 0 of 2400
+    lambda rel. bias -0.3% to 1.2%; rel. sd 5.8%-9.7%; vartheta bias -0.004 to 0.003; b max|bias| 0.083; b max|median error| 0.085; mean IQR 0.105
+    b != 0: median ||b_hat||/||b|| 1.00 to 1.00; median cos 0.9987 to 0.9997
+E3_r3/spectral         fits 3600; events median 100 (range 100-100); median sec 5.4; theta-MAE mean 0.0046; flips 0 of 2400
+    lambda rel. bias 0.0% to 1.9%; rel. sd 1.6%-3.4%; vartheta bias -0.006 to -0.000; b max|bias| 0.006; b max|median error| 0.011; mean IQR 0.043
+    b != 0: median ||b_hat||/||b|| 1.00 to 1.00; median cos 0.9998 to 1.0000
+E3_r3/score            fits 3600; events median 100 (range 100-100); median sec 7.7; theta-MAE mean 0.0161; flips 0 of 2400
+    lambda rel. bias -0.3% to 1.7%; rel. sd 6.2%-10.2%; vartheta bias -0.006 to 0.002; b max|bias| 0.064; b max|median error| 0.059; mean IQR 0.107
+    b != 0: median ||b_hat||/||b|| 1.00 to 1.00; median cos 0.9987 to 0.9997
+
+== E1 (single case: lambda 3, vartheta 1, b = (-0.5,-1,0.5,0.5)) ==
+spectral_u30: lambda bias 0.093 (3% of |truth|); vartheta bias -0.011 (-1% of |truth|); b1 bias 0.270 (54% of |truth|); b2 bias 0.416 (42% of |truth|); b3 bias -0.240 (-48% of |truth|); b4 bias -0.265 (-53% of |truth|)
+   median ||b_hat||/||b|| 0.58, median cos 0.989, flips 12; theta-MAE mean 0.0452; median events 18
+   b RMSE 0.686; lambda rel. bias 3.1%; vartheta bias -0.011; median sec 5.4
+pairwise: lambda bias -0.018 (-1% of |truth|); vartheta bias 0.008 (1% of |truth|); b1 bias -0.011 (-2% of |truth|); b2 bias 0.003 (0% of |truth|); b3 bias 0.001 (0% of |truth|); b4 bias -0.002 (-0% of |truth|)
+   median ||b_hat||/||b|| 1.00, median cos 0.999, flips 0; theta-MAE mean 0.0049; median events 601000
+   b RMSE 0.063; lambda rel. bias -0.6%; vartheta bias 0.008; median sec 1081.5
+block_u20: lambda bias 0.167 (6% of |truth|); vartheta bias -0.030 (-3% of |truth|); b1 bias 0.043 (9% of |truth|); b2 bias 0.083 (8% of |truth|); b3 bias -0.046 (-9% of |truth|); b4 bias -0.048 (-10% of |truth|)
+   median ||b_hat||/||b|| 0.92, median cos 0.998, flips 0; theta-MAE mean 0.0202; median events 5534.5
+   b RMSE 0.154; lambda rel. bias 5.6%; vartheta bias -0.030; median sec 26.0
+block_u30: lambda bias 0.123 (4% of |truth|); vartheta bias -0.022 (-2% of |truth|); b1 bias 0.031 (6% of |truth|); b2 bias 0.062 (6% of |truth|); b3 bias -0.034 (-7% of |truth|); b4 bias -0.036 (-7% of |truth|)
+   median ||b_hat||/||b|| 0.94, median cos 0.998, flips 0; theta-MAE mean 0.0164; median events 3696.5
+   b RMSE 0.151; lambda rel. bias 4.1%; vartheta bias -0.022; median sec 23.9
+E1 median sec spectral 5.4, pairwise 1081.5, ratio 199
+E1 median sec block_u20 26.0; pairwise/block_u20 ratio 42
+E1 median sec block_u30 23.9; pairwise/block_u30 ratio 45
+
+== E2: per case ==
+spectral_u30: lambda rel bias % 1:10.8 2:6.1 3:11.6 4:3.8 5:-14.8 6:-38.7 7:-13.8 8:-40.9 9:-18.3 10:-43.2 11:-16.9 12:-44.7
+spectral_u30: vartheta bias 1:-0.034 2:-0.017 3:-0.067 4:-0.016 5:0.058 6:0.154 7:-0.027 8:0.089 9:0.074 10:0.181 11:-0.017 12:0.100
+spectral_u30: median ||b_hat||/||b|| 5:0.67 6:0.74 7:0.60 8:0.74 9:0.66 10:0.74 11:0.60 12:0.74
+spectral_u30: median cos 5:0.996 6:0.998 7:0.993 8:0.998 9:0.995 10:0.996 11:0.995 12:0.998
+spectral_u30: b0 cases max|b bias| 0.073, mean sd 0.075
+spectral_u30: theta-MAE 1:0.023 2:0.009 3:0.036 4:0.009 5:0.041 6:0.067 7:0.041 8:0.093 9:0.048 10:0.085 11:0.047 12:0.117
+spectral_u30: skewed cases theta-MAE mean 0.0675, BR cases 0.0194; skewed lambda rel bias -44.7% to -13.8%; median sec 4.3, median events 69
+spectral_u100: lambda rel bias % 1:6.9 2:5.9 3:8.6 4:4.3 5:-14.7 6:-32.2 7:-13.5 8:-36.5 9:-18.9 10:-38.3 11:-16.3 12:-40.7
+spectral_u100: vartheta bias 1:-0.024 2:-0.017 3:-0.049 4:-0.016 5:0.058 6:0.125 7:-0.012 8:0.086 9:0.077 10:0.159 11:-0.005 12:0.100
+spectral_u100: median ||b_hat||/||b|| 5:0.78 6:0.85 7:0.73 8:0.85 9:0.78 10:0.84 11:0.73 12:0.85
+spectral_u100: median cos 5:0.996 6:0.998 7:0.995 8:0.998 9:0.995 10:0.997 11:0.995 12:0.999
+spectral_u100: b0 cases max|b bias| 0.052, mean sd 0.104
+spectral_u100: theta-MAE 1:0.015 2:0.012 3:0.026 4:0.014 5:0.033 6:0.052 7:0.033 8:0.080 9:0.043 10:0.072 11:0.040 12:0.104
+spectral_u100: skewed cases theta-MAE mean 0.0573, BR cases 0.0167; skewed lambda rel bias -40.7% to -13.5%; median sec 3.7, median events 20
+block_u20: lambda rel bias % 1:6.2 2:6.3 3:4.4 4:4.4 5:3.4 6:2.4 7:2.0 8:1.2 9:3.0 10:1.8 11:1.7 12:1.6
+block_u20: vartheta bias 1:-0.023 2:-0.018 3:-0.022 4:-0.017 5:-0.017 6:-0.012 7:-0.026 8:-0.027 9:-0.018 10:-0.014 11:-0.032 12:-0.040
+block_u20: median ||b_hat||/||b|| 5:0.94 6:0.96 7:0.94 8:0.96 9:0.93 10:0.95 11:0.93 12:0.95
+block_u20: median cos 5:1.000 6:1.000 7:1.000 8:1.000 9:1.000 10:1.000 11:1.000 12:1.000
+block_u20: b0 cases max|b bias| 0.013, mean sd 0.100
+block_u20: theta-MAE 1:0.012 2:0.009 3:0.012 4:0.010 5:0.014 6:0.011 7:0.012 8:0.011 9:0.015 10:0.012 11:0.014 12:0.013
+block_u20: skewed cases theta-MAE mean 0.0127, BR cases 0.0109; skewed lambda rel bias 1.2% to 3.4%; median sec 36.8, median events 22159
+block_u30: lambda rel bias % 1:5.8 2:6.5 3:4.3 4:4.9 5:2.3 6:1.8 7:1.5 8:1.0 9:2.0 10:1.4 11:1.2 12:1.1
+block_u30: vartheta bias 1:-0.022 2:-0.019 3:-0.020 4:-0.018 5:-0.011 6:-0.009 7:-0.018 8:-0.020 9:-0.012 10:-0.010 11:-0.023 12:-0.029
+block_u30: median ||b_hat||/||b|| 5:0.96 6:0.97 7:0.96 8:0.97 9:0.95 10:0.96 11:0.95 12:0.96
+block_u30: median cos 5:1.000 6:1.000 7:1.000 8:1.000 9:1.000 10:1.000 11:1.000 12:1.000
+block_u30: b0 cases max|b bias| 0.014, mean sd 0.111
+block_u30: theta-MAE 1:0.012 2:0.010 3:0.012 4:0.012 5:0.011 6:0.009 7:0.009 8:0.009 9:0.011 10:0.011 11:0.011 12:0.011
+block_u30: skewed cases theta-MAE mean 0.0102, BR cases 0.0114; skewed lambda rel bias 1.0% to 2.3%; median sec 32.6, median events 14859
+block_u100: lambda rel bias % 1:7.0 2:11.0 3:6.5 4:8.9 5:0.6 6:1.4 7:1.0 8:1.3 9:1.2 10:1.6 11:0.4 12:0.7
+block_u100: vartheta bias 1:-0.026 2:-0.032 3:-0.028 4:-0.031 5:-0.003 6:-0.004 7:-0.008 8:-0.010 9:-0.005 10:-0.006 11:-0.008 12:-0.010
+block_u100: median ||b_hat||/||b|| 5:0.99 6:0.99 7:0.99 8:0.99 9:0.99 10:0.99 11:0.98 12:0.99
+block_u100: median cos 5:0.999 6:0.999 7:0.999 8:1.000 9:0.998 10:0.999 11:0.999 12:1.000
+block_u100: b0 cases max|b bias| 0.025, mean sd 0.153
+block_u100: theta-MAE 1:0.016 2:0.017 3:0.019 4:0.021 5:0.011 6:0.013 7:0.011 8:0.011 9:0.012 10:0.013 11:0.011 12:0.012
+block_u100: skewed cases theta-MAE mean 0.0119, BR cases 0.0183; skewed lambda rel bias 0.4% to 1.6%; median sec 24.6, median events 4483
+block5_u30: lambda rel bias % 1:5.7 2:5.6 3:4.4 4:3.9 5:-3.0 6:-10.3 7:-3.5 8:-14.2 9:-6.1 10:-16.7 11:-6.5 12:-21.0
+block5_u30: vartheta bias 1:-0.021 2:-0.017 3:-0.022 4:-0.015 5:0.003 6:0.024 7:-0.024 8:0.006 9:0.011 10:0.042 11:-0.025 12:0.013
+block5_u30: median ||b_hat||/||b|| 5:0.86 6:0.90 7:0.86 8:0.90 9:0.84 10:0.87 11:0.84 12:0.88
+block5_u30: median cos 5:1.000 6:1.000 7:1.000 8:1.000 9:0.999 10:1.000 11:1.000 12:1.000
+block5_u30: b0 cases max|b bias| 0.017, mean sd 0.092
+block5_u30: theta-MAE 1:0.012 2:0.009 3:0.013 4:0.010 5:0.017 6:0.019 7:0.015 8:0.027 9:0.020 10:0.028 11:0.019 12:0.043
+block5_u30: skewed cases theta-MAE mean 0.0235, BR cases 0.0108; skewed lambda rel bias -21.0% to -3.0%; median sec 49.2, median events 14958.5
+block5_u100: lambda rel bias % 1:5.8 2:8.5 3:5.1 4:6.6 5:-2.4 6:-5.0 7:-2.0 8:-7.2 9:-4.4 10:-10.5 11:-4.5 12:-13.6
+block5_u100: vartheta bias 1:-0.023 2:-0.025 3:-0.023 4:-0.023 5:0.005 6:0.012 7:-0.011 8:0.001 9:0.010 10:0.026 11:-0.011 12:0.010
+block5_u100: median ||b_hat||/||b|| 5:0.94 6:0.95 7:0.94 8:0.96 9:0.92 10:0.94 11:0.92 12:0.94
+block5_u100: median cos 5:0.999 6:1.000 7:0.999 8:1.000 9:0.999 10:0.999 11:0.999 12:1.000
+block5_u100: b0 cases max|b bias| 0.019, mean sd 0.129
+block5_u100: theta-MAE 1:0.014 2:0.014 3:0.016 4:0.017 5:0.012 6:0.013 7:0.011 8:0.016 9:0.015 10:0.019 11:0.014 12:0.027
+block5_u100: skewed cases theta-MAE mean 0.0159, BR cases 0.0153; skewed lambda rel bias -13.6% to -2.0%; median sec 35.6, median events 4489.5
+
+== E3 ==
+r0 spectral: max|bias| lambda 0.144 (rel 1.4%), vartheta 0.0052, b 0.0082; flips 0
+r0 score:    max|bias| lambda 0.104 (rel 1.2%), vartheta 0.0036, b 0.0825; flips 0
+r0 RMSE ratio score/spectral (min-max over cases): lambda 2.26-4.27; vartheta 2.24-4.15; b1 2.30-3.50; b2 2.17-3.85; b3 1.87-3.30; b4 2.02-3.87
+r0 median ||b_hat||/||b|| spectral 1.000-1.001, score 0.999-1.002; median cos spectral >= 0.9999, score >= 0.9987
+r0 theta-MAE mean spectral 0.0045, score 0.0161; median sec spectral 5.5, score 6.9
+r3 spectral: max|bias| lambda 0.188 (rel 1.9%), vartheta 0.0060, b 0.0060; flips 0
+r3 score:    max|bias| lambda 0.171 (rel 1.7%), vartheta 0.0057, b 0.0642; flips 0
+r3 RMSE ratio score/spectral (min-max over cases): lambda 2.21-4.17; vartheta 2.17-3.98; b1 2.38-3.69; b2 2.19-3.93; b3 1.92-3.23; b4 1.84-3.80
+r3 median ||b_hat||/||b|| spectral 0.998-1.001, score 0.998-1.001; median cos spectral >= 0.9998, score >= 0.9987
+r3 theta-MAE mean spectral 0.0046, score 0.0161; median sec spectral 5.4, score 7.7

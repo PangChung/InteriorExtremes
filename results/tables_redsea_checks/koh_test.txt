@@ -1,0 +1,6 @@
+daily obs 11315, p = 0.90: n0 = 1132 angles in D = 299; EL weights: inside hull TRUE, 12 Newton steps, max |sum q (W - 1/D)| 1.6e-17, n0 * max q 28.4, ESS 427
+observed: A2 = 0.423, mu_S = 2.511 (log V(1,...,1); theta_S = 12.3 of 299)
+B = 500 (335 s): p-value 0.685; bootstrap A2 quantiles 50/90/95/99%: 0.608/1.919/2.568/4.520; xi-hat mean -0.086 (fitted -0.079); mu_S boot mean 2.528
+daily obs 11315, p = 0.95: n0 = 566 angles in D = 299; EL weights: inside hull TRUE, 12 Newton steps, max |sum q (W - 1/D)| 9.9e-17, n0 * max q 34.9, ESS 103
+observed: A2 = 0.423, mu_S = 2.511 (log V(1,...,1); theta_S = 12.3 of 299)
+B = 500 (351 s): p-value 0.711; bootstrap A2 quantiles 50/90/95/99%: 0.604/1.657/2.079/4.149; xi-hat mean -0.081 (fitted -0.079); mu_S boot mean 2.691

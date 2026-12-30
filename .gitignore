@@ -1,11 +1,36 @@
-*.RData
+# system, editor and R session files
+.DS_Store
 */settings.json
-*.o*
+.Rhistory
+.RData
+.claude/
+
+# job output
+*.o[0-9]*
+*.OU
+*.err
 *.out
 *.log
-*.err
-*.OU
-*.DS_Store
-.DS_Store
-*.csv
-figures/*
+logs/
+code/jobs/pbs/
+code/jobs/sim_tasks*
+
+# data: only the datasets and the files that the figures need
+data/raw/
+data/legacy/*
+!data/legacy/application_florida_5km_missing_spectral.RData
+!data/legacy/application_florida_5km_missing_score.RData
+!data/legacy/application_florida_5km_missing_diag.RData
+
+# results: raw simulation output and intermediate matrices are left out
+results/legacy/
+results/sim_nl/
+results/sim_nl_block/
+results/sim_br/
+results/extcoef_fitted/
+results/sim_block_compare.rds
+results/sim_figures.pdf
+Rplots.pdf
+
+# figures of earlier versions: only those already in the repository
+figures/legacy/*

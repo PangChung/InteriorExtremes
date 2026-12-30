@@ -1,0 +1,8 @@
+Fig 1(a), Delta = 0.5: min increment in the mean loading 3.43e-10 (negative => not monotone); theta range 1.1292-1.8490; within 1e-3 of upper limit from mean loading 1.80-3.00; gap to lower limit at m = -6: max 0.0036
+Fig 1(a), Delta = 1: min increment in the mean loading 1.63e-09 (negative => not monotone); theta range 1.1390-1.8664; within 1e-3 of upper limit from mean loading 2.55-3.30; gap to lower limit at m = -6: max 0.0133
+Fig 1(a), Delta = 2: min increment in the mean loading 1.38e-08 (negative => not monotone); theta range 1.1706-1.9167; within 1e-3 of upper limit from mean loading 3.00-3.60; gap to lower limit at m = -6: max 0.0450
+Fig 2, BR: loading range 1.00 to 1.00
+Fig 2, bold(b)==(list(1.5,0,0,0)): loading range -2.04 to 4.04
+Fig 2, bold(b)==(list(0,0,0,1.5)): loading range -2.30 to 3.85
+Fig 2, bold(b)==(list(-0.5,-1,0.5,0.5)): loading range -2.67 to 3.46
+Fig 2: theta range over all panels (excluding the reference) 1.140-1.941; per panel max: 1.878, 1.941, 1.856, 1.665, 1.848, 1.928, 1.926, 1.658

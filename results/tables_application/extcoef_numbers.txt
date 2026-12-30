@@ -1,0 +1,7 @@
+Florida p = 1: sBR closer to the empirical coefficients than BR for 414 of 486 reference blocks
+Florida p = 10: sBR closer to the empirical coefficients than BR for 0 of 486 reference blocks
+Florida p = Inf: sBR closer to the empirical coefficients than BR for 0 of 486 reference blocks
+Red Sea, spectral: sBR closer to the empirical coefficients than BR for 188 of 299 reference cells
+Red Sea, block: sBR closer to the empirical coefficients than BR for 270 of 299 reference cells
+Red Sea, pairwise: sBR closer to the empirical coefficients than BR for 253 of 299 reference cells
+Red Sea, BR fits, mean absolute difference over all pairs: block-pairwise 0.014, spectral-pairwise 0.042, spectral-block 0.046
